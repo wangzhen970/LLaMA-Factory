@@ -32,6 +32,7 @@ USAGE = (
     + "|   llamafactory-cli version: show version info                      |\n"
     + "| Hint: You can use `lmf` as a shortcut for `llamafactory-cli`.      |\n"
     + "-" * 70
+    + "|   llamafactory-cli eval -h: evaluate models                        |\n"
 )
 
 
@@ -144,7 +145,10 @@ def launch():
         run_chat()
 
     elif command == "eval":
-        raise NotImplementedError("Evaluation will be deprecated in the future.")
+        # raise NotImplementedError("Evaluation will be deprecated in the future.")
+        from .eval.evaluator import run_eval
+
+        run_eval()
 
     elif command == "export":
         from .train.tuner import export_model
